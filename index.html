@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anadolu İnşaat | Manisa İnşaat ve Taahhüt</title>
+<meta name="description" content="Anadolu İnşaat - Manisa Turgutlu merkezli inşaat ve taahhüt firması. Konut, bina, kentsel dönüşüm ve anahtar teslim projeler.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Expanded:wght@700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#101215;
+    --bg-2:#16191d;
+    --bg-3:#1f242a;
+    --ink:#f3f1ec;
+    --muted:#9aa0a7;
+    --line:rgba(255,255,255,.12);
+    --line-strong:rgba(255,255,255,.22);
+    --gold:#caa252;
+    --gold-soft:#e3c585;
+    --maxw:1240px;
+    --chamfer:14px; /* keskin pah */
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:'Manrope',sans-serif;line-height:1.6;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3,h4{font-family:'Archivo',sans-serif;line-height:1;letter-spacing:-.02em;font-weight:800;text-transform:uppercase}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .gold{color:var(--gold)}
+
+  /* keskin pah yardımcıları */
+  .chamf{clip-path:polygon(var(--chamfer) 0,100% 0,100% calc(100% - var(--chamfer)),calc(100% - var(--chamfer)) 100%,0 100%,0 var(--chamfer))}
+  .chamf-tr{clip-path:polygon(0 0,calc(100% - var(--chamfer)) 0,100% var(--chamfer),100% 100%,0 100%)}
+
+  .eyebrow{
+    font-family:'Archivo';font-weight:800;font-size:12px;letter-spacing:.32em;
+    text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:"";width:34px;height:2px;background:var(--gold);display:inline-block}
+
+  /* ===== Header ===== */
+  header{position:fixed;top:0;left:0;right:0;z-index:50;transition:.4s ease;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(16,18,21,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-strong)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:80px}
+  .brand{display:flex;align-items:center;gap:13px;font-family:'Archivo Expanded';font-weight:900;font-size:19px;letter-spacing:.01em;text-transform:uppercase}
+  .logo{
+    width:44px;height:44px;border:2px solid var(--gold);
+    display:grid;place-items:center;color:var(--gold);font-family:'Archivo Expanded';
+    font-weight:900;font-size:22px;position:relative;
+    clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%);
+  }
+  .brand small{display:block;font-family:'Manrope';font-weight:700;font-size:9px;letter-spacing:.34em;color:var(--muted);text-transform:uppercase;margin-top:3px}
+  .menu{display:flex;gap:36px;list-style:none}
+  .menu a{font-size:13.5px;font-weight:700;color:var(--muted);transition:.25s;position:relative;padding:5px 0;text-transform:uppercase;letter-spacing:.06em}
+  .menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--gold);transition:.3s}
+  .menu a:hover{color:var(--ink)}.menu a:hover::after{width:100%}
+  .nav-cta{
+    background:var(--gold);color:#101215;padding:13px 24px;font-weight:800;font-size:12.5px;
+    transition:.3s;border:2px solid var(--gold);text-transform:uppercase;letter-spacing:.08em;
+    clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px);
+  }
+  .nav-cta:hover{background:transparent;color:var(--gold)}
+  .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:0}
+  .burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+  /* ===== Hero ===== */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:130px 0 80px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.3;filter:grayscale(.4) contrast(1.1)}
+  .hero-bg::after{content:"";position:absolute;inset:0;background:
+    linear-gradient(90deg,var(--bg) 6%,rgba(16,18,21,.72) 52%,rgba(16,18,21,.4) 100%),
+    radial-gradient(120% 90% at 92% 8%,rgba(202,162,82,.14),transparent 58%)}
+  .grid-tex{position:absolute;inset:0;z-index:0;opacity:.6;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:64px 64px;-webkit-mask-image:radial-gradient(120% 120% at 50% 0%,#000,transparent 72%)}
+  .hero-inner{position:relative;z-index:2;max-width:900px}
+  .hero h1{font-family:'Archivo Expanded';font-size:clamp(44px,7.2vw,92px);font-weight:900;margin:26px 0 24px;line-height:.94}
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero p{font-size:clamp(16px,2vw,19px);color:var(--muted);max-width:560px;margin-bottom:40px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap}
+  .btn{padding:16px 32px;font-weight:800;font-size:14px;transition:.3s;display:inline-flex;align-items:center;gap:10px;cursor:pointer;border:2px solid transparent;text-transform:uppercase;letter-spacing:.06em}
+  .btn-primary{background:var(--gold);color:#101215;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(202,162,82,.3)}
+  .btn-ghost{border-color:var(--line-strong);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:2;color:var(--muted);font-size:11px;letter-spacing:.28em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:12px}
+  .scroll-hint span{width:1px;height:44px;background:linear-gradient(var(--gold),transparent);animation:drop 1.8s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* ===== Stats ===== */
+  .stats{border-top:2px solid var(--gold);border-bottom:1px solid var(--line-strong);background:var(--bg-2)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+  .stat{padding:48px 28px;text-align:center;border-right:1px solid var(--line);position:relative}
+  .stat:last-child{border-right:0}
+  .stat .num{font-family:'Archivo Expanded';font-weight:900;font-size:clamp(38px,5vw,58px);color:var(--gold);line-height:1}
+  .stat .lbl{font-size:12.5px;color:var(--muted);font-weight:700;margin-top:12px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* ===== Sections ===== */
+  section{position:relative}
+  .sec{padding:112px 0}
+  .sec-head{max-width:700px;margin-bottom:62px}
+  .sec-head h2{font-family:'Archivo Expanded';font-size:clamp(32px,4.6vw,54px);margin:20px 0 18px;font-weight:900;line-height:.96}
+  .sec-head p{color:var(--muted);font-size:17px}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .about-text h2{font-family:'Archivo Expanded';font-size:clamp(30px,4vw,46px);margin:18px 0 24px;line-height:.98}
+  .about-text p{color:var(--muted);margin-bottom:18px;font-size:16px}
+  .about-points{list-style:none;margin-top:30px;display:grid;gap:16px}
+  .about-points li{display:flex;gap:14px;align-items:flex-start;font-size:15px;color:var(--ink)}
+  .about-points .tick{flex:none;width:26px;height:26px;background:var(--gold);color:#101215;display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:2px}
+  .about-visual{position:relative}
+  .about-visual .ph{aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line-strong);clip-path:polygon(0 0,100% 0,100% calc(100% - 40px),calc(100% - 40px) 100%,0 100%)}
+  .about-visual img{width:100%;height:100%;object-fit:cover}
+  .about-badge{
+    position:absolute;left:-22px;bottom:-1px;background:var(--gold);color:#101215;padding:24px 30px;
+    clip-path:polygon(0 0,100% 0,100% 100%,18px 100%,0 calc(100% - 18px));
+  }
+  .about-badge b{font-family:'Archivo Expanded';font-weight:900;font-size:42px;line-height:1;display:block}
+  .about-badge small{font-weight:800;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+  /* Services */
+  #hizmetler{background:var(--bg-2)}
+  .serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line-strong)}
+  .serv{background:var(--bg-2);padding:42px 34px;transition:.35s;position:relative;overflow:hidden}
+  .serv::before{content:"";position:absolute;left:0;top:0;height:3px;width:0;background:var(--gold);transition:.4s}
+  .serv:hover{background:var(--bg-3)}
+  .serv:hover::before{width:100%}
+  .serv .ic{width:54px;height:54px;background:var(--bg);border:1px solid var(--line-strong);color:var(--gold);display:grid;place-items:center;margin-bottom:24px;font-size:22px;
+    clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+  .serv:hover .ic{background:var(--gold);color:#101215;border-color:var(--gold)}
+  .serv h3{font-size:19px;margin-bottom:12px;letter-spacing:-.01em}
+  .serv p{color:var(--muted);font-size:14.5px;text-transform:none}
+  .serv .no{position:absolute;top:30px;right:32px;font-family:'Archivo Expanded';font-weight:900;font-size:16px;color:var(--line-strong)}
+
+  /* Projects */
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .proj{position:relative;aspect-ratio:1/1;overflow:hidden;cursor:pointer;border:1px solid var(--line)}
+  .proj.tall{aspect-ratio:auto;grid-row:span 2}
+  .proj img{width:100%;height:100%;object-fit:cover;transition:.6s;filter:grayscale(.35) contrast(1.05)}
+  .proj:hover img{transform:scale(1.07);filter:grayscale(0)}
+  .proj .ph-fallback{width:100%;height:100%;display:grid;place-items:center;color:var(--muted);font-size:13px}
+  .proj-overlay{position:absolute;inset:0;background:linear-gradient(transparent 38%,rgba(8,9,10,.92));display:flex;flex-direction:column;justify-content:flex-end;padding:26px;opacity:0;transition:.4s}
+  .proj:hover .proj-overlay{opacity:1}
+  .proj-overlay .tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:800}
+  .proj-overlay h4{font-size:19px;margin-top:8px;text-transform:uppercase}
+
+  /* Process */
+  #surec{background:var(--bg-2)}
+  .proc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line-strong)}
+  .proc{padding:36px 28px;background:var(--bg);transition:.3s;position:relative}
+  .proc:hover{background:var(--bg-3)}
+  .proc .step{font-family:'Archivo Expanded';font-weight:900;font-size:30px;color:var(--gold);line-height:1}
+  .proc h4{font-size:17px;margin:18px 0 10px}
+  .proc p{color:var(--muted);font-size:14px;text-transform:none}
+
+  /* CTA */
+  .cta-band{background:linear-gradient(120deg,var(--bg-3),var(--bg-2));border:1px solid var(--line-strong);padding:64px;text-align:center;position:relative;overflow:hidden;
+    clip-path:polygon(28px 0,100% 0,100% calc(100% - 28px),calc(100% - 28px) 100%,0 100%,0 28px)}
+  .cta-band::after{content:"";position:absolute;inset:0;background:radial-gradient(80% 120% at 50% 0%,rgba(202,162,82,.18),transparent 58%)}
+  .cta-band h2{font-family:'Archivo Expanded';font-size:clamp(28px,4.2vw,46px);position:relative;z-index:1;margin-bottom:18px;line-height:1}
+  .cta-band p{color:var(--muted);position:relative;z-index:1;max-width:520px;margin:0 auto 30px;font-size:16px}
+
+  /* Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+  .contact-info .item{display:flex;gap:18px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .contact-info .item:first-child{padding-top:0}
+  .contact-info .ic{flex:none;width:48px;height:48px;background:var(--bg-2);border:1px solid var(--line-strong);color:var(--gold);display:grid;place-items:center;
+    clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
+  .contact-info .item small{color:var(--muted);font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:800}
+  .contact-info .item b{font-weight:600;font-size:16px;display:block;margin-top:5px}
+  .form{background:var(--bg-2);border:1px solid var(--line-strong);padding:38px;
+    clip-path:polygon(22px 0,100% 0,100% calc(100% - 22px),calc(100% - 22px) 100%,0 100%,0 22px)}
+  .form label{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin:0 0 8px;letter-spacing:.1em;text-transform:uppercase}
+  .form input,.form textarea{width:100%;background:var(--bg);border:1px solid var(--line-strong);padding:14px 16px;color:var(--ink);font-family:inherit;font-size:15px;margin-bottom:18px;transition:.25s}
+  .form input:focus,.form textarea:focus{outline:none;border-color:var(--gold)}
+  .form textarea{resize:vertical;min-height:120px}
+  .form .btn-primary{width:100%;justify-content:center;border:0}
+
+  /* Footer */
+  footer{background:var(--bg-2);border-top:2px solid var(--gold);padding:66px 0 30px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:48px;margin-bottom:48px}
+  .foot-grid p{color:var(--muted);font-size:14.5px;margin-top:20px;max-width:300px}
+  .foot-col h5{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;font-weight:800}
+  .foot-col ul{list-style:none;display:grid;gap:11px}
+  .foot-col a{color:var(--ink);font-size:14.5px;transition:.25s}.foot-col a:hover{color:var(--gold)}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:.8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:980px){
+    .about-grid,.contact-grid{grid-template-columns:1fr;gap:40px}
+    .serv-grid,.proc-grid{grid-template-columns:repeat(2,1fr)}
+    .stats-grid{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}.stat{border-bottom:1px solid var(--line)}
+    .proj-grid{grid-template-columns:repeat(2,1fr)}.proj.tall{grid-row:span 1;aspect-ratio:1/1}
+  }
+  @media(max-width:680px){
+    .menu,.nav-cta{display:none}
+    .burger{display:flex}
+    .menu.open{display:flex;position:absolute;top:80px;left:0;right:0;flex-direction:column;background:var(--bg-2);padding:24px 28px;gap:18px;border-bottom:1px solid var(--line-strong)}
+    .serv-grid,.proc-grid,.proj-grid{grid-template-columns:1fr}
+    .sec{padding:74px 0}
+    .cta-band{padding:42px 26px}
+    .about-badge{left:0}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="brand">
+      <span class="logo">A</span>
+      <span>ANADOLU İNŞAAT<small>Müteahhitlik & Taahhüt</small></span>
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="#hakkimizda">Hakkımızda</a></li>
+        <li><a href="#hizmetler">Hizmetler</a></li>
+        <li><a href="#projeler">Projeler</a></li>
+        <li><a href="#surec">Süreç</a></li>
+        <li><a href="#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+    <a href="#iletisim" class="nav-cta">Teklif Al</a>
+    <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1600&q=80" alt="" onerror="this.style.display='none'">
+  </div>
+  <div class="grid-tex"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow reveal">Manisa · Turgutlu · 1995'ten Beri</span>
+    <h1 class="reveal">Sağlam temeller,<br><em>güvenilir</em> projeler.</h1>
+    <p class="reveal">Konut, ticari yapı ve kentsel dönüşüm projelerinde anahtar teslim çözümler. Zamanında teslim, kaliteli işçilik ve şeffaf süreç anlayışıyla bölgemizin köklü inşaat firması.</p>
+    <div class="hero-actions reveal">
+      <a href="#projeler" class="btn btn-primary">Projelerimizi İnceleyin →</a>
+      <a href="#iletisim" class="btn btn-ghost">Bize Ulaşın</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span></span>KAYDIRIN</div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div class="stat"><div class="num" data-target="30">0</div><div class="lbl">Yıllık Tecrübe</div></div>
+    <div class="stat"><div class="num" data-target="180" data-suffix="+">0</div><div class="lbl">Tamamlanan Proje</div></div>
+    <div class="stat"><div class="num" data-target="450" data-suffix="+">0</div><div class="lbl">Teslim Edilen Konut</div></div>
+    <div class="stat"><div class="num" data-target="100" data-suffix="%">0</div><div class="lbl">Müşteri Memnuniyeti</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="hakkimizda">
+  <div class="wrap about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">Hakkımızda</span>
+      <h2>İnşa ettiğimiz her yapı, <span class="gold">verdiğimiz sözdür.</span></h2>
+      <p>Anadolu İnşaat olarak Manisa ve çevresinde konut, ticari ve endüstriyel yapı projelerini hayata geçiriyoruz. Kurulduğumuz günden bu yana mühendislik disiplini, kaliteli malzeme ve güvenilir işçiliği bir araya getirerek kalıcı eserler üretiyoruz.</p>
+      <p>Her projeyi sadece bir yapı olarak değil; ailelerin yuvası, işletmelerin geleceği olarak görüyoruz. Bu yüzden işimizi titizlikle, sözümüzü ise zamanında yerine getiriyoruz.</p>
+      <ul class="about-points">
+        <li><span class="tick">✓</span><div><b>Anahtar teslim çözümler</b> — projeden inşaata, ruhsattan iskâna kadar tek elden yönetim.</div></li>
+        <li><span class="tick">✓</span><div><b>Deprem yönetmeliğine tam uyum</b> — güçlü betonarme ve denetimli işçilik.</div></li>
+        <li><span class="tick">✓</span><div><b>Şeffaf bütçe & zamanında teslim</b> — sürpriz maliyet yok, gecikme yok.</div></li>
+      </ul>
+    </div>
+    <div class="about-visual reveal">
+      <div class="ph">
+        <img src="https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=900&q=80" alt="Anadolu İnşaat şantiye" onerror="this.parentElement.innerHTML='<div class=ph-fallback style=&quot;height:100%;display:grid;place-items:center;background:var(--bg-3);color:var(--muted)&quot;>Firma / Şantiye Görseli</div>'">
+      </div>
+      <div class="about-badge"><b>30</b><small>YIL TECRÜBE</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="hizmetler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Hizmetlerimiz</span>
+      <h2>Temelden çatıya, tek çatı altında.</h2>
+      <p>Yapının her aşamasında uzman ekibimizle yanınızdayız.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv reveal"><span class="no">01</span><div class="ic">⌂</div><h3>Konut & Bina İnşaatı</h3><p>Daire, villa ve çok katlı yapılar için projelendirmeden teslime tam kapsamlı inşaat hizmeti.</p></div>
+      <div class="serv reveal"><span class="no">02</span><div class="ic">⟳</div><h3>Kentsel Dönüşüm</h3><p>Riskli yapıların güvenli, modern binalara dönüştürülmesinde hak sahibi haklarını koruyan çözümler.</p></div>
+      <div class="serv reveal"><span class="no">03</span><div class="ic">🔑</div><h3>Anahtar Teslim Taahhüt</h3><p>Ruhsattan iskâna tüm süreci sizin adınıza yönetiyor, projeyi kullanıma hazır teslim ediyoruz.</p></div>
+      <div class="serv reveal"><span class="no">04</span><div class="ic">▦</div><h3>Betonarme & Kaba İnşaat</h3><p>Statik hesaplara uygun, denetimli ve dayanıklı betonarme yapı uygulamaları.</p></div>
+      <div class="serv reveal"><span class="no">05</span><div class="ic">✎</div><h3>Tadilat & Renovasyon</h3><p>Konut ve iş yerlerinde komple yenileme, dekorasyon ve fonksiyonel mekân düzenlemeleri.</p></div>
+      <div class="serv reveal"><span class="no">06</span><div class="ic">◷</div><h3>Proje & Danışmanlık</h3><p>Fizibilite, ruhsat işlemleri ve mühendislik danışmanlığıyla doğru başlangıç.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projeler">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Referans Projeler</span>
+      <h2>İnşa ettiklerimiz konuşsun.</h2>
+      <p>Tamamladığımız projelerden bir seçki. Gerçek proje fotoğraflarınız buraya eklenebilir.</p>
+    </div>
+    <div class="proj-grid">
+      <div class="proj tall reveal">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Konut Projesi</span><h4>Anadolu Residence</h4></div>
+      </div>
+      <div class="proj reveal">
+        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Ticari</span><h4>İş Merkezi</h4></div>
+      </div>
+      <div class="proj reveal">
+        <img src="https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Villa</span><h4>Bahçeli Villalar</h4></div>
+      </div>
+      <div class="proj reveal">
+        <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Kentsel Dönüşüm</span><h4>Merkez Apartmanı</h4></div>
+      </div>
+      <div class="proj tall reveal">
+        <img src="https://images.unsplash.com/photo-1590725140246-20acdee442be?auto=format&fit=crop&w=800&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Karma</span><h4>Park Konutları</h4></div>
+      </div>
+      <div class="proj reveal">
+        <img src="https://images.unsplash.com/photo-1429497419816-9ca5cfb4571a?auto=format&fit=crop&w=700&q=80" alt="" onerror="this.outerHTML='<div class=ph-fallback style=&quot;background:var(--bg-3)&quot;>Proje Görseli</div>'">
+        <div class="proj-overlay"><span class="tag">Tadilat</span><h4>Ofis Renovasyon</h4></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="surec">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Çalışma Sürecimiz</span>
+      <h2>Net, planlı ve şeffaf.</h2>
+      <p>Projeyi belirsizliğe yer bırakmadan, adım adım yönetiyoruz.</p>
+    </div>
+    <div class="proc-grid">
+      <div class="proc reveal"><div class="step">01</div><h4>Keşif & Görüşme</h4><p>İhtiyaçlarınızı dinler, sahada keşif yapar ve fizibiliteyi çıkarırız.</p></div>
+      <div class="proc reveal"><div class="step">02</div><h4>Proje & Teklif</h4><p>Detaylı proje, zaman planı ve şeffaf bütçeyi sunarız.</p></div>
+      <div class="proc reveal"><div class="step">03</div><h4>Uygulama</h4><p>Denetimli, kaliteli işçilikle inşaatı planlandığı gibi yürütürüz.</p></div>
+      <div class="proc reveal"><div class="step">04</div><h4>Teslim & Destek</h4><p>Anahtar teslim ederiz; teslim sonrası da yanınızdayız.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <h2>Projenizi birlikte hayata geçirelim.</h2>
+      <p>Aklınızdaki yapı için ücretsiz keşif ve teklif talep edin. Uzman ekibimiz en kısa sürede sizinle iletişime geçsin.</p>
+      <a href="#iletisim" class="btn btn-primary" style="position:relative;z-index:1">Ücretsiz Teklif Alın →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="iletisim" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">İletişim</span>
+      <h2>Bize ulaşın.</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal">
+        <div class="item"><div class="ic">📍</div><div><small>Adres</small><b>1. Anafartalar Mah. Gaziosmanpaşa Cad. No:4/A<br>Manisa</b></div></div>
+        <div class="item"><div class="ic">📞</div><div><small>Telefon</small><b><a href="tel:+902362318545">0236 231 85 45</a> · <a href="tel:+905556699432">0555 669 94 32</a></b></div></div>
+        <div class="item"><div class="ic">✉</div><div><small>E-posta</small><b><a href="mailto:info@anadoluinsaat.com">info@anadoluinsaat.com</a></b></div></div>
+        <div class="item"><div class="ic">🕐</div><div><small>Çalışma Saatleri</small><b>Pazartesi – Cumartesi · 09:00 – 18:00</b></div></div>
+      </div>
+      <div class="form reveal">
+        <label>Ad Soyad</label>
+        <input type="text" id="f-name" placeholder="Adınız Soyadınız">
+        <label>Telefon</label>
+        <input type="tel" id="f-phone" placeholder="05XX XXX XX XX">
+        <label>Mesajınız</label>
+        <textarea id="f-msg" placeholder="Projeniz hakkında kısaca bilgi verin..."></textarea>
+        <button class="btn btn-primary" id="sendBtn">Mesaj Gönder</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#" class="brand"><span class="logo">A</span><span>ANADOLU İNŞAAT<small>Müteahhitlik & Taahhüt</small></span></a>
+        <p>Manisa ve çevresinde köklü inşaat ve taahhüt firması. Sağlam temeller, güvenilir projeler.</p>
+      </div>
+      <div class="foot-col">
+        <h5>Kurumsal</h5>
+        <ul>
+          <li><a href="#hakkimizda">Hakkımızda</a></li>
+          <li><a href="#hizmetler">Hizmetler</a></li>
+          <li><a href="#projeler">Projeler</a></li>
+          <li><a href="#surec">Çalışma Süreci</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>İletişim</h5>
+        <ul>
+          <li><a href="tel:+902362318545">0236 231 85 45</a></li>
+          <li><a href="tel:+905556699432">0555 669 94 32</a></li>
+          <li><a href="mailto:info@anadoluinsaat.com">info@anadoluinsaat.com</a></li>
+          <li><a href="#iletisim">Teklif Al</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yr"></span> Anadolu İnşaat & Taahhüt Ltd. Şti. Tüm hakları saklıdır.</span>
+      <span>Manisa / Turgutlu</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>20));
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*0.07)+'s';io.observe(el)});
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,t=+el.dataset.target,sfx=el.dataset.suffix||'';let n=0;const step=t/60;
+    const run=()=>{n+=step;if(n<t){el.textContent=Math.floor(n)+sfx;requestAnimationFrame(run)}else el.textContent=t+sfx};
+    run();cio.unobserve(el);
+  }),{threshold:.5});
+  document.querySelectorAll('.num').forEach(c=>cio.observe(c));
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  document.getElementById('sendBtn').addEventListener('click',()=>{
+    const n=f_name.value.trim(),p=f_phone.value.trim(),m=f_msg.value.trim();
+    if(!n||!p){alert('Lütfen ad ve telefon bilgilerinizi girin.');return}
+    const body=encodeURIComponent('Ad: '+n+'\nTelefon: '+p+'\n\nMesaj:\n'+m);
+    window.location.href='mailto:info@anadoluinsaat.com?subject='+encodeURIComponent('Web Sitesi Teklif Talebi - '+n)+'&body='+body;
+  });
+</script>
+</body>
+</html>
